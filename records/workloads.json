@@ -1,0 +1,32 @@
+[
+  {
+    "id": "device-w1",
+    "site": "shed-e",
+    "station": "lane-1",
+    "bins": [
+      "A"
+    ],
+    "active": true
+  },
+  {
+    "id": "device-w2",
+    "site": "shed-e",
+    "station": "lane-2",
+    "bins": [
+      "A",
+      "B"
+    ],
+    "active": true
+  },
+  {
+    "id": "device-replacement",
+    "site": "shed-e",
+    "station": "lane-1",
+    "bins": [
+      "A"
+    ],
+    "active": true,
+    "replaces": "device-w1",
+    "at": 50
+  }
+]

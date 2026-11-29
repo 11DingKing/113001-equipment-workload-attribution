@@ -1,0 +1,13 @@
+[
+  {
+    "id": "previous-draw",
+    "plan": "batch-m",
+    "revision": 1,
+    "bin": "A",
+    "units": 3,
+    "station": "lane-1",
+    "workload": "device-w1",
+    "permit": "old-p",
+    "at": 28
+  }
+]
