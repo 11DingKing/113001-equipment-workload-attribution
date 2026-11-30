@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from inspect_records import inventory, read_source
+from inspect_records import digest, inventory, read_source
 
 
 class SourceTests(unittest.TestCase):
@@ -31,3 +31,10 @@ class SourceTests(unittest.TestCase):
             sample.write_text('[{"id": "once"}, {"id": "once"}]', encoding='utf-8')
             with self.assertRaises(ValueError):
                 read_source(sample)
+
+    def test_digest_summarizes_every_record(self):
+        directory = Path(__file__).parent / 'records'
+        for path in directory.glob('*.json'):
+            items = digest(path)
+            self.assertEqual(len(items), len(read_source(path)))
+            self.assertTrue(all(item['summary'] for item in items))
